@@ -1,9 +1,9 @@
-import React from "react";
-import ReactDOM from "react-dom/client";
-import App from "./App";
-import "./App.scss";
-
-const root = document.getElementById("app1");
-const reactRoot = ReactDOM.createRoot(root);
-
-reactRoot.render(<App />);
+/** Start React only after Webpack has initialized asynchronous shared dependencies. */
+import("./bootstrap").catch((error) => {
+  console.error("Application bootstrap failed", error);
+  const element = document.getElementById("app1");
+  if (element) {
+    element.setAttribute("role", "alert");
+    element.textContent = "The application could not start. Please reload the page.";
+  }
+});
