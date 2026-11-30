@@ -2,11 +2,15 @@ const path = require("path");
 const HtmlWebpackPlugin = require("html-webpack-plugin");
 const { ModuleFederationPlugin } = require("webpack/").container;
 
+/** Keep runtime identity, shared React contracts, and remote assets local to this build. */
 module.exports = {
   entry: "./src/index.tsx",
   output: {
     path: path.join(__dirname, "/dist"),
     filename: "bundle.js",
+    uniqueName: "typescript_container",
+    publicPath: "auto",
+    chunkLoadTimeout: 15000,
   },
   resolve: {
     extensions: [".tsx", ".ts", ".js"],
@@ -14,6 +18,11 @@ module.exports = {
   plugins: [
     new ModuleFederationPlugin({
       name: "container",
+      shared: {
+        react: { singleton: true, requiredVersion: "^18.2.0" },
+        "react-dom": { singleton: true, requiredVersion: "^18.2.0" },
+        "react-dom/client": { singleton: true, requiredVersion: "^18.2.0", packageName: "react-dom" },
+      },
       remotes: {
         App1: "App1@http://localhost:3001/remoteEntry.js",
       },
