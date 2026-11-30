@@ -1,0 +1,18 @@
+{
+  "name": "react-microfrontend-reliability-checks",
+  "private": true,
+  "scripts": {
+    "lint": "eslint javascript typescript tests playwright.config.js",
+    "test:e2e:javascript": "MF_VARIANT=javascript playwright test",
+    "test:e2e:typescript": "MF_VARIANT=typescript playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.58.2",
+    "eslint": "9.39.1",
+    "eslint-plugin-react": "7.37.5",
+    "typescript-eslint": "8.48.1",
+    "typescript": "5.9.3",
+    "@eslint/js": "9.39.1",
+    "globals": "14.0.0"
+  }
+}
